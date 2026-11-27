@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Money Empire Ultimate — Roleta OP</title>
+    <style>
+        :root {
+            --bg: #0a0e27;
+            --card: #1a1f3a;
+            --primary: #00d4aa;
+            --primary-dark: #00a888;
+            --gold: #ffd700;
+            --danger: #ff4757;
+            --info: #4a9eff;
+            --purple: #a855f7;
+            --pink: #ec4899;
+            --orange: #ff8c42;
+            --divine: #ff00ff;
+            --text: #e8eaf6;
+            --muted: #8892b0;
+            --border: #2d3561;
+            --shadow: 0 4px 20px rgba(0, 0, 0, .4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(0, 212, 170, .08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, .08) 0%, transparent 50%);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        input {
+            font-family: inherit;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1f3a, #232946);
+            border-bottom: 2px solid var(--border);
+            padding: 14px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 212, 170, .4);
+        }
+
+        .money-display {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .money-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .money-item .label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .money-item .value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .money-item .value.income {
+            color: var(--primary);
+        }
+
+        .money-item .value.expense {
+            color: var(--danger);
+        }
+
+        .money-item .value.auto {
+            color: var(--purple);
+        }
+
+        .money-item .value.spins {
+            color: var(--pink);
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* LEVEL */
+        .level-bar {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .level-badge {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 0 20px rgba(168, 85, 247, .4);
+        }
+
+        .level-badge .num {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .level-badge .txt {
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+        .level-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .level-info .title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .level-info .xp-bar {
+            height: 10px;
+            background: var(--bg);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .level-info .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            transition: width .5s;
+        }
+
+        .level-info .xp-text {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .btn-roulette {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, .4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all .2s;
+        }
+
+        .btn-roulette:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(236, 72, 153, .6);
+        }
+
+        .btn-roulette .spins-count {
+            background: var(--gold);
+            color: #0a0e27;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* AUTO BANNER */
+        .auto-banner {
+            background: linear-gradient(135deg, rgba(168, 85, 247, .15), rgba(236, 72, 153, .15));
+            border: 2px solid var(--purple);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .auto-banner .icon {
+            font-size: 32px;
+        }
+
+        .auto-banner .info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .auto-banner .info .title {
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--purple);
+            margin-bottom: 4px;
+        }
+
+        .auto-banner .info .desc {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .auto-banner .stat {
+            text-align: right;
+        }
+
+        .auto-banner .stat .num {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .auto-banner .stat .lbl {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            transition: all .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .stat-card .icon {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .stat-card .label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .stat-card .value {
+            font-size: 20px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 18px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: var(--card);
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 13px;
+            white-space: nowrap;
+            border: 1px solid var(--border);
+            transition: all .2s;
+        }
+
+        .tab:hover {
+            color: var(--text);
+            border-color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: #0a0e27;
+            border-color: var(--primary);
+        }
+
+        .tab.roulette-tab {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: #fff;
+            border-color: var(--pink);
+        }
+
+        .tab.roulette-tab.active {
+            background: var(--gold);
+            color: #0a0e27;
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+            animation: fadeIn .3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* BUSINESS */
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .business-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px;
+            border: 2px solid var(--border);
+            transition: all .25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .business-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .business-card.owned {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--card), rgba(0, 212, 170, .05));
+        }
+
+        .business-card .biz-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .business-card .biz-name {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .business-card .biz-desc {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            min-height: 32px;
+        }
+
+        .biz-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .stat-item .l {
+            color: var(--muted);
+            font-size: 9px;
+            text-transform: uppercase;
+        }
+
+        .stat-item .v {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .stat-item .v.income {
+            color: var(--primary);
+        }
+
+        .stat-item .v.cost {
+            color: var(--danger);
+        }
+
+        .stat-item .v.auto-buy {
+            color: var(--purple);
+        }
+
+        /* EMPLOYEES */
+        .employee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .employee-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            border: 2px solid var(--border);
+            transition: all .2s;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .employee-card.rarity-comum {
+            border-color: #4a5568;
+        }
+
+        .employee-card.rarity-raro {
+            border-color: var(--info);
+            box-shadow: 0 0 15px rgba(74, 158, 255, .15);
+        }
+
+        .employee-card.rarity-epico {
+            border-color: var(--purple);
+            box-shadow: 0 0 15px rgba(168, 85, 247, .2);
+        }
+
+        .employee-card.rarity-lendario {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, .3);
+        }
+
+        .employee-card.rarity-mitico {
+            border-color: var(--pink);
+            box-shadow: 0 0 20px rgba(236, 72, 153, .3);
+        }
+
+        .employee-card.rarity-divino {
+            border-color: var(--divine);
+            box-shadow: 0 0 30px rgba(255, 0, 255, .5);
+            animation: divinePulse 2s infinite alternate;
+        }
+
+        @keyframes divinePulse {
+            from {
+                box-shadow: 0 0 20px rgba(255, 0, 255, .4);
+            }
+
+            to {
+                box-shadow: 0 0 40px rgba(255, 0, 255, .8);
+            }
+        }
+
+        .emp-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .emp-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .rarity-comum .emp-avatar {
+            background: linear-gradient(135deg, #4a5568, #2d3748);
+        }
+
+        .rarity-raro .emp-avatar {
+            background: linear-gradient(135deg, var(--info), #1e40af);
+        }
+
+        .rarity-epico .emp-avatar {
+            background: linear-gradient(135deg, var(--purple), #6b21a8);
+        }
+
+        .rarity-lendario .emp-avatar {
+            background: linear-gradient(135deg, var(--gold), #b45309);
+        }
+
+        .rarity-mitico .emp-avatar {
+            background: linear-gradient(135deg, var(--pink), #be185d);
+        }
+
+        .rarity-divino .emp-avatar {
+            background: linear-gradient(135deg, var(--divine), #ffd700);
+            animation: divineAvatar 1s infinite alternate;
+        }
+
+        @keyframes divineAvatar {
+            from {
+                filter: brightness(1);
+            }
+
+            to {
+                filter: brightness(1.5);
+            }
+        }
+
+        .emp-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .emp-name {
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .rarity-tag {
+            font-size: 8px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .rarity-tag.comum {
+            background: #4a5568;
+            color: #fff;
+        }
+
+        .rarity-tag.raro {
+            background: var(--info);
+            color: #fff;
+        }
+
+        .rarity-tag.epico {
+            background: var(--purple);
+            color: #fff;
+        }
+
+        .rarity-tag.lendario {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .rarity-tag.mitico {
+            background: var(--pink);
+            color: #fff;
+        }
+
+        .rarity-tag.divino {
+            background: var(--divine);
+            color: #fff;
+            animation: divineTag 1s infinite alternate;
+        }
+
+        @keyframes divineTag {
+            from {
+                filter: brightness(1);
+            }
+
+            to {
+                filter: brightness(1.5);
+            }
+        }
+
+        .emp-role {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .emp-boost {
+            font-size: 11px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .emp-salary {
+            font-size: 10px;
+            color: var(--danger);
+        }
+
+        .auto-buy-info {
+            background: rgba(168, 85, 247, .1);
+            border: 1px solid var(--purple);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            font-size: 10px;
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        .auto-buy-info .auto-title {
+            color: var(--pink);
+            font-weight: 800;
+            font-size: 11px;
+            margin-bottom: 2px;
+        }
+
+        .auto-buy-info .auto-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+        }
+
+        .auto-buy-info .auto-stat {
+            text-align: center;
+        }
+
+        .auto-buy-info .auto-stat .num {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .auto-buy-info .auto-stat .lbl {
+            font-size: 8px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .progress-bar-mini {
+            height: 4px;
+            background: var(--bg);
+            border-radius: 2px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill-mini {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            transition: width .3s;
+        }
+
+        .emp-buy-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #0a0e27;
+            font-weight: 700;
+            font-size: 11px;
+            white-space: nowrap;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .emp-buy-btn:disabled {
+            background: var(--border);
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        /* ROLETA */
+        .roulette-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .roulette-header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .roulette-header h2 {
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--pink), var(--gold), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+
+        .roulette-header p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .roulette-wheel-wrapper {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            max-width: 90vw;
+            max-height: 90vw;
+        }
+
+        .roulette-pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 36px;
+            z-index: 10;
+            filter: drop-shadow(0 0 10px gold);
+        }
+
+        .roulette-wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid var(--gold);
+            box-shadow: 0 0 40px rgba(255, 215, 0, .5), inset 0 0 30px rgba(0, 0, 0, .5);
+            transition: transform 5s cubic-bezier(.17, .67, .12, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roulette-wheel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg,
+                    #ff4757 0deg 30deg,
+                    #ff8c42 30deg 60deg,
+                    #ffd700 60deg 90deg,
+                    #84cc16 90deg 120deg,
+                    #00d4aa 120deg 150deg,
+                    #4a9eff 150deg 180deg,
+                    #a855f7 180deg 210deg,
+                    #ec4899 210deg 240deg,
+                    #ff00ff 240deg 270deg,
+                    #8b5cf6 270deg 300deg,
+                    #06b6d4 300deg 330deg,
+                    #10b981 330deg 360deg);
+        }
+
+        .roulette-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #b45309);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 4px solid var(--card);
+            z-index: 5;
+            box-shadow: 0 0 20px rgba(0, 0, 0, .5);
+        }
+
+        .roulette-segments {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+        }
+
+        .roulette-segment-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            font-size: 11px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+            transform-origin: 0 0;
+            white-space: nowrap;
+        }
+
+        .spin-btn {
+            padding: 18px 60px;
+            font-size: 20px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: #fff;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(236, 72, 153, .5);
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spin-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(236, 72, 153, .8);
+        }
+
+        .spin-btn:disabled {
+            background: var(--border);
+            color: var(--muted);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .roulette-prizes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+
+        .prize-item {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .prize-item .p-icon {
+            font-size: 24px;
+        }
+
+        .prize-item .p-info {
+            flex: 1;
+        }
+
+        .prize-item .p-name {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .prize-item .p-chance {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .prize-item.legendary {
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, .2);
+        }
+
+        .prize-item.divine {
+            border-color: var(--divine);
+            box-shadow: 0 0 20px rgba(255, 0, 255, .3);
+        }
+
+        .spins-display {
+            background: var(--card);
+            border: 2px solid var(--pink);
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spins-display .num {
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        /* UPGRADES */
+        .upgrade-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .upgrade-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all .2s;
+        }
+
+        .upgrade-item:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .u-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(0, 212, 170, .1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .u-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .u-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .u-desc {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .u-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #0a0e27;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .u-btn:disabled {
+            background: var(--border);
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        /* LUXURY */
+        .luxury-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .luxury-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 18px;
+            border: 2px solid var(--border);
+            transition: all .25s;
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .luxury-card.owned {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--card), rgba(255, 215, 0, .05));
+        }
+
+        .luxury-card .lux-img {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .luxury-card .lux-name {
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .luxury-card .lux-category {
+            font-size: 10px;
+            color: var(--muted);
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .luxury-card .lux-desc {
+            font-size: 11px;
+            color: var(--muted);
+            text-align: center;
+            min-height: 32px;
+            margin-bottom: 10px;
+        }
+
+        .luxury-card .lux-perk {
+            font-size: 11px;
+            color: var(--gold);
+            text-align: center;
+            font-weight: 700;
+            padding: 8px;
+            background: rgba(255, 215, 0, .1);
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .luxury-card .lux-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* STOCKS */
+        .stock-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stock-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .s-symbol {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--primary);
+            width: 70px;
+        }
+
+        .s-info {
+            flex: 1;
+        }
+
+        .s-name {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .s-price {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .s-change {
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .s-change.up {
+            color: var(--primary);
+        }
+
+        .s-change.down {
+            color: var(--danger);
+        }
+
+        .s-owned {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* ACHIEVEMENTS */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .achievement-item {
+            padding: 14px;
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .achievement-item.unlocked {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--card), rgba(255, 215, 0, .05));
+        }
+
+        .a-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .a-name {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .a-desc {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* LOG */
+        .log-container {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 14px;
+            max-height: 500px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .log-line {
+            padding: 2px 0;
+            color: var(--muted);
+        }
+
+        .log-line.income {
+            color: var(--primary);
+        }
+
+        .log-line.expense {
+            color: var(--danger);
+        }
+
+        .log-line.level {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .log-line.auto-buy {
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        .log-line.roulette {
+            color: var(--pink);
+            font-weight: 800;
+        }
+
+        .log-line.divine {
+            color: var(--divine);
+            font-weight: 800;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all .2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #0a0e27;
+        }
+
+        .btn-primary:disabled {
+            background: var(--border);
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .btn-warning {
+            background: var(--gold);
+            color: #0a0e27;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 11px;
+            width: auto;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--card);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            animation: toastIn .3s;
+            min-width: 240px;
+        }
+
+        .toast.success {
+            border-left-color: var(--primary);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        .toast.gold {
+            border-left-color: var(--gold);
+        }
+
+        .toast.mitico {
+            border-left-color: var(--pink);
+            background: linear-gradient(90deg, var(--card), rgba(236, 72, 153, .1));
+        }
+
+        .toast.divine {
+            border-left-color: var(--divine);
+            background: linear-gradient(90deg, var(--card), rgba(255, 0, 255, .15));
+            animation: divineToast 1s infinite alternate;
+        }
+
+        .toast.auto {
+            border-left-color: var(--purple);
+        }
+
+        @keyframes divineToast {
+            from {
+                box-shadow: 0 0 20px rgba(255, 0, 255, .3);
+            }
+
+            to {
+                box-shadow: 0 0 40px rgba(255, 0, 255, .6);
+            }
+        }
+
+        @keyframes toastIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* MODAL ROULETTE RESULT */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .9);
+            z-index: 600;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card);
+            border-radius: 20px;
+            max-width: 420px;
+            width: 100%;
+            padding: 32px;
+            border: 3px solid var(--gold);
+            text-align: center;
+            animation: modalIn .4s cubic-bezier(.17, .67, .12, 1.5);
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.3) rotate(-10deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .modal .prize-emoji {
+            font-size: 80px;
+            margin-bottom: 16px;
+            display: block;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+
+        .modal h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--gold), var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal .prize-desc {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .modal .prize-rarity {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 14px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .money-display {
+                justify-content: space-between;
+            }
+
+            .business-grid,
+            .employee-grid,
+            .luxury-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .roulette-wheel-wrapper {
+                width: 300px;
+                height: 300px;
+            }
+
+            .spin-btn {
+                padding: 14px 40px;
+                font-size: 16px;
+            }
+
+            .toast-container {
+                top: auto;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+            }
+
+            .roulette-segment-label {
+                font-size: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">💰 Money Empire Ultimate</div>
+            <div class="money-display">
+                <div class="money-item">
+                    <span class="label">Dinheiro</span>
+                    <span class="value" id="moneyValue">R$ 0</span>
+                </div>
+                <div class="money-item">
+                    <span class="label">Renda/s</span>
+                    <span class="value income" id="incomeValue">R$ 0</span>
+                </div>
+                <div class="money-item">
+                    <span class="label">Auto/s</span>
+                    <span class="value auto" id="autoIncomeValue">R$ 0</span>
+                </div>
+                <div class="money-item">
+                    <span class="label">Giros</span>
+                    <span class="value spins" id="spinsValue">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- LEVEL -->
+        <div class="level-bar">
+            <div class="level-badge">
+                <span class="num" id="levelNum">1</span>
+                <span class="txt">NÍVEL</span>
+            </div>
+            <div class="level-info">
+                <div class="title" id="levelTitle">Iniciante</div>
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xpFill" style="width:0%"></div>
+                </div>
+                <div class="xp-text" id="xpText">0 / 100 XP</div>
+            </div>
+            <button class="btn-roulette" onclick="switchTabByName('roulette')">
+                🎰 <span>ROLETA</span>
+                <span class="spins-count" id="spinsBadge">0</span>
+            </button>
+            <button class="btn btn-warning btn-small" onclick="manualClick()" style="width:auto;padding:12px 24px">
+                💵 Trabalhar (+R$ <span id="clickValue">1</span>)
+            </button>
+        </div>
+
+        <!-- AUTO BANNER -->
+        <div class="auto-banner" id="autoBanner" style="display:none">
+            <div class="icon">🤖</div>
+            <div class="info">
+                <div class="title">SISTEMA AUTÔNOMO ATIVO</div>
+                <div class="desc" id="autoDesc"></div>
+            </div>
+            <div class="stat">
+                <div class="num" id="autoPurchases">0</div>
+                <div class="lbl">Auto-compras</div>
+            </div>
+            <div class="stat">
+                <div class="num" id="autoRevenue">R$ 0</div>
+                <div class="lbl">Receita Auto</div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">🏢</div>
+                <div class="label">Negócios</div>
+                <div class="value" id="statBusinesses">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">👥</div>
+                <div class="label">Funcionários</div>
+                <div class="value" id="statEmployees">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">💎</div>
+                <div class="label">Luxo</div>
+                <div class="value" id="statLuxury" style="color:var(--gold)">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🎰</div>
+                <div class="label">Giros totais</div>
+                <div class="value" id="statSpins" style="color:var(--pink)">0</div>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('employees', this)">👥 Funcionários</button>
+            <button class="tab" onclick="switchTab('businesses', this)">🏢 Negócios</button>
+            <button class="tab roulette-tab" onclick="switchTab('roulette', this)">🎰 ROLETA</button>
+            <button class="tab" onclick="switchTab('upgrades', this)">⬆️ Melhorias</button>
+            <button class="tab" onclick="switchTab('cars', this)">🏎️ Carros</button>
+            <button class="tab" onclick="switchTab('houses', this)">🏰 Imóveis</button>
+            <button class="tab" onclick="switchTab('yachts', this)">🛥️ Iates</button>
+            <button class="tab" onclick="switchTab('stocks', this)">📈 Ações</button>
+            <button class="tab" onclick="switchTab('achievements', this)">🏆 Conquistas</button>
+            <button class="tab" onclick="switchTab('log', this)">📋 Histórico</button>
+        </div>
+
+        <!-- EMPLOYEES -->
+        <div class="panel active" id="panel-employees">
+            <div
+                style="background:rgba(168,85,247,.1);border:1px solid var(--purple);border-radius:12px;padding:14px;margin-bottom:16px">
+                <h3 style="font-size:14px;color:var(--purple);margin-bottom:6px">🤖 Funcionários Compradores</h3>
+                <p style="font-size:12px;color:var(--muted);line-height:1.5">
+                    Cada funcionário trabalha <b>automaticamente</b>: compra produtos por conta própria.
+                    <b>Raridade maior = mais rápido</b>. Funcionários <b>DIVINOS</b> compram TUDO instantaneamente!
+                </p>
+            </div>
+            <div class="employee-grid" id="employeeGrid"></div>
+        </div>
+
+        <!-- BUSINESSES -->
+        <div class="panel" id="panel-businesses">
+            <div class="business-grid" id="businessGrid"></div>
+        </div>
+
+        <!-- ROLETTE -->
+        <div class="panel" id="panel-roulette">
+            <div class="roulette-container">
+                <div class="roulette-header">
+                    <h2>🎰 ROLETA DA SORTE OP 🎰</h2>
+                    <p>Gire para ganhar prêmios épicos: dinheiro, funcionários, giros e itens DIVINOS!</p>
+                </div>
+
+                <div class="spins-display">
+                    🎟️ Giros disponíveis: <span class="num" id="spinsAvailable">0</span>
+                </div>
+
+                <div class="roulette-wheel-wrapper">
+                    <div class="roulette-pointer">▼</div>
+                    <div class="roulette-wheel" id="rouletteWheel">
+                        <div class="roulette-segments" id="rouletteSegments"></div>
+                    </div>
+                    <div class="roulette-center">💎</div>
+                </div>
+
+                <button class="spin-btn" id="spinBtn" onclick="spinRoulette()">
+                    🎰 GIRAR!
+                </button>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+                    <button class="btn btn-warning btn-small" onclick="buySpins(1)" style="padding:10px 20px">Comprar 1
+                        giro (R$ 1.000)</button>
+                    <button class="btn btn-warning btn-small" onclick="buySpins(5)" style="padding:10px 20px">Comprar 5
+                        giros (R$ 4.000)</button>
+                    <button class="btn btn-warning btn-small" onclick="buySpins(20)" style="padding:10px 20px">Comprar
+                        20 giros (R$ 15.000)</button>
+                </div>
+
+                <div class="roulette-prizes" id="roulettePrizes"></div>
+            </div>
+        </div>
+
+        <div class="panel" id="panel-upgrades">
+            <div class="upgrade-list" id="upgradeList"></div>
+        </div>
+        <div class="panel" id="panel-cars">
+            <div class="luxury-grid" id="carsGrid"></div>
+        </div>
+        <div class="panel" id="panel-houses">
+            <div class="luxury-grid" id="housesGrid"></div>
+        </div>
+        <div class="panel" id="panel-yachts">
+            <div class="luxury-grid" id="yachtsGrid"></div>
+        </div>
+        <div class="panel" id="panel-stocks">
+            <div class="stock-list" id="stockList"></div>
+        </div>
+        <div class="panel" id="panel-achievements">
+            <div class="achievement-grid" id="achievementGrid"></div>
+        </div>
+        <div class="panel" id="panel-log">
+            <div class="log-container" id="logContainer"></div>
+        </div>
+    </main>
+
+    <!-- MODAL RESULTADO ROLETA -->
+    <div class="modal-overlay" id="rouletteResultModal">
+        <div class="modal">
+            <span class="prize-emoji" id="prizeEmoji">🎁</span>
+            <h2 id="prizeTitle">PRÊMIO!</h2>
+            <div class="prize-rarity" id="prizeRarity"></div>
+            <div class="prize-desc" id="prizeDesc"></div>
+            <button class="btn btn-primary" onclick="closeModal()">🎉 Continuar</button>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ===== 30 NEGÓCIOS =====
+        const BUSINESSES = [
+            { id: 'lemonade', name: 'Barraca de Limonada', icon: '🍋', desc: 'Comece simples.', baseCost: 0, baseIncome: 1, costMultiplier: 1.15, maxLevel: 50 },
+            { id: 'hotdog', name: 'Carrinho de Hot Dog', icon: '🌭', desc: 'Comida de rua.', baseCost: 100, baseIncome: 5, costMultiplier: 1.15, maxLevel: 50 },
+            { id: 'icecream', name: 'Sorveteria', icon: '🍦', desc: 'Gelados artesanais.', baseCost: 500, baseIncome: 15, costMultiplier: 1.15, maxLevel: 50 },
+            { id: 'pizza', name: 'Pizzaria', icon: '🍕', desc: 'Pizza 24h.', baseCost: 2000, baseIncome: 50, costMultiplier: 1.16, maxLevel: 50 },
+            { id: 'coffee', name: 'Cafeteria Gourmet', icon: '☕', desc: 'Café especial.', baseCost: 5000, baseIncome: 100, costMultiplier: 1.17, maxLevel: 50 },
+            { id: 'bakery', name: 'Padaria Premium', icon: '🥐', desc: 'Pães e doces.', baseCost: 12000, baseIncome: 200, costMultiplier: 1.17, maxLevel: 50 },
+            { id: 'restaurant', name: 'Restaurante 5★', icon: '🍽️', desc: 'Alta gastronomia.', baseCost: 25000, baseIncome: 400, costMultiplier: 1.18, maxLevel: 50 },
+            { id: 'sushi', name: 'Sushi Bar', icon: '🍣', desc: 'Culinária japonesa.', baseCost: 50000, baseIncome: 750, costMultiplier: 1.18, maxLevel: 50 },
+            { id: 'bar', name: 'Bar Premium', icon: '🍺', desc: 'Drinks e música.', baseCost: 75000, baseIncome: 1000, costMultiplier: 1.19, maxLevel: 50 },
+            { id: 'gym', name: 'Academia Fitness', icon: '💪', desc: 'Musculação e cardio.', baseCost: 150000, baseIncome: 2200, costMultiplier: 1.19, maxLevel: 50 },
+            { id: 'hotel', name: 'Hotel Boutique', icon: '🏨', desc: 'Hospedagem de luxo.', baseCost: 250000, baseIncome: 3500, costMultiplier: 1.20, maxLevel: 50 },
+            { id: 'cinema', name: 'Cinema Multiplex', icon: '🎬', desc: 'Filmes em IMAX.', baseCost: 500000, baseIncome: 7000, costMultiplier: 1.20, maxLevel: 50 },
+            { id: 'factory', name: 'Fábrica Industrial', icon: '🏭', desc: 'Produção em massa.', baseCost: 1000000, baseIncome: 15000, costMultiplier: 1.21, maxLevel: 50 },
+            { id: 'logistics', name: 'Logística Global', icon: '🚚', desc: 'Entregas mundiais.', baseCost: 2500000, baseIncome: 30000, costMultiplier: 1.21, maxLevel: 50 },
+            { id: 'mall', name: 'Shopping Center', icon: '🏬', desc: 'Centenas de lojas.', baseCost: 5000000, baseIncome: 60000, costMultiplier: 1.22, maxLevel: 50 },
+            { id: 'hospital', name: 'Hospital Privado', icon: '🏥', desc: 'Saúde de qualidade.', baseCost: 12000000, baseIncome: 140000, costMultiplier: 1.22, maxLevel: 50 },
+            { id: 'airline', name: 'Companhia Aérea', icon: '✈️', desc: 'Voos internacionais.', baseCost: 25000000, baseIncome: 300000, costMultiplier: 1.23, maxLevel: 50 },
+            { id: 'university', name: 'Universidade', icon: '🎓', desc: 'Educação de elite.', baseCost: 50000000, baseIncome: 650000, costMultiplier: 1.24, maxLevel: 50 },
+            { id: 'tech', name: 'Startup Tech', icon: '💻', desc: 'Apps e IA.', baseCost: 100000000, baseIncome: 1500000, costMultiplier: 1.25, maxLevel: 50 },
+            { id: 'media', name: 'Império da Mídia', icon: '📺', desc: 'TV e streaming.', baseCost: 250000000, baseIncome: 3500000, costMultiplier: 1.25, maxLevel: 50 },
+            { id: 'crypto', name: 'Exchange Cripto', icon: '₿', desc: 'Trade de cripto.', baseCost: 500000000, baseIncome: 8000000, costMultiplier: 1.26, maxLevel: 50 },
+            { id: 'pharma', name: 'Farmacêutica', icon: '💊', desc: 'Remédios e vacinas.', baseCost: 1200000000, baseIncome: 20000000, costMultiplier: 1.26, maxLevel: 50 },
+            { id: 'bank', name: 'Banco Digital', icon: '🏦', desc: 'Fintech global.', baseCost: 2500000000, baseIncome: 40000000, costMultiplier: 1.27, maxLevel: 50 },
+            { id: 'energy', name: 'Energia Renovável', icon: '⚡', desc: 'Painéis solares.', baseCost: 5000000000, baseIncome: 100000000, costMultiplier: 1.28, maxLevel: 50 },
+            { id: 'oil', name: 'Petrolífera', icon: '🛢️', desc: 'Extração de petróleo.', baseCost: 10000000000, baseIncome: 200000000, costMultiplier: 1.29, maxLevel: 50 },
+            { id: 'space', name: 'Turismo Espacial', icon: '🚀', desc: 'Viagens à lua.', baseCost: 25000000000, baseIncome: 500000000, costMultiplier: 1.30, maxLevel: 50 },
+            { id: 'ai', name: 'IA Global', icon: '🤖', desc: 'Controla o mundo digital.', baseCost: 100000000000, baseIncome: 2500000000, costMultiplier: 1.31, maxLevel: 50 },
+            { id: 'quantum', name: 'Computação Quântica', icon: '⚛️', desc: 'Futuro da tecnologia.', baseCost: 500000000000, baseIncome: 15000000000, costMultiplier: 1.32, maxLevel: 50 },
+            { id: 'fusion', name: 'Fusão Nuclear', icon: '☢️', desc: 'Energia infinita.', baseCost: 2500000000000, baseIncome: 80000000000, costMultiplier: 1.35, maxLevel: 50 },
+            { id: 'dyson', name: 'Esfera de Dyson', icon: '🌞', desc: 'Energia de uma estrela.', baseCost: 10000000000000, baseIncome: 500000000000, costMultiplier: 1.40, maxLevel: 50 }
+        ];
+
+        // ===== 25 FUNCIONÁRIOS (5 raridades + DIVINO) =====
+        const EMPLOYEES = [
+            // COMUM (5)
+            { id: 'intern', name: 'Estagiário', icon: '👨‍🎓', role: 'Auxiliar', rarity: 'comum', baseCost: 200, salary: 2, boost: 0.05, desc: '+5% de renda', autoBuyInterval: 8.0, autoBuyMaxLevel: 3, autoBuyChance: 0.3 },
+            { id: 'worker', name: 'Funcionário', icon: '👷', role: 'Operacional', rarity: 'comum', baseCost: 2000, salary: 15, boost: 0.10, desc: '+10% de renda', autoBuyInterval: 6.0, autoBuyMaxLevel: 5, autoBuyChance: 0.4 },
+            { id: 'cook', name: 'Cozinheiro', icon: '👨‍🍳', role: 'Culinária', rarity: 'comum', baseCost: 10000, salary: 40, boost: 0.12, desc: '+12% de renda', autoBuyInterval: 5.0, autoBuyMaxLevel: 6, autoBuyChance: 0.45 },
+            { id: 'driver', name: 'Motorista', icon: '🚗', role: 'Transporte', rarity: 'comum', baseCost: 25000, salary: 75, boost: 0.15, desc: '+15% de renda', autoBuyInterval: 4.5, autoBuyMaxLevel: 7, autoBuyChance: 0.45 },
+            { id: 'seller', name: 'Vendedor', icon: '🛍️', role: 'Vendas', rarity: 'comum', baseCost: 50000, salary: 120, boost: 0.18, desc: '+18% de renda', autoBuyInterval: 4.0, autoBuyMaxLevel: 8, autoBuyChance: 0.5 },
+
+            // RARO (5)
+            { id: 'manager', name: 'Gerente', icon: '👔', role: 'Gestor', rarity: 'raro', baseCost: 20000, salary: 80, boost: 0.20, desc: '+20% de renda', autoBuyInterval: 4.0, autoBuyMaxLevel: 8, autoBuyChance: 0.5 },
+            { id: 'engineer', name: 'Engenheiro', icon: '👨‍💻', role: 'Técnico', rarity: 'raro', baseCost: 100000, salary: 250, boost: 0.25, desc: '+25% de renda', autoBuyInterval: 3.5, autoBuyMaxLevel: 10, autoBuyChance: 0.6 },
+            { id: 'doctor', name: 'Médico', icon: '👨‍⚕️', role: 'Saúde', rarity: 'raro', baseCost: 500000, salary: 1000, boost: 0.30, desc: '+30% de renda', autoBuyInterval: 3.0, autoBuyMaxLevel: 12, autoBuyChance: 0.65 },
+            { id: 'architect', name: 'Arquiteto', icon: '📐', role: 'Projetos', rarity: 'raro', baseCost: 1500000, salary: 3000, boost: 0.33, desc: '+33% de renda', autoBuyInterval: 2.8, autoBuyMaxLevel: 13, autoBuyChance: 0.7 },
+            { id: 'pilot', name: 'Piloto', icon: '✈️', role: 'Aviação', rarity: 'raro', baseCost: 3000000, salary: 6000, boost: 0.35, desc: '+35% de renda', autoBuyInterval: 2.5, autoBuyMaxLevel: 14, autoBuyChance: 0.7 },
+
+            // ÉPICO (5)
+            { id: 'director', name: 'Diretor', icon: '💼', role: 'Executivo', rarity: 'epico', baseCost: 2000000, salary: 3000, boost: 0.40, desc: '+40% de renda', autoBuyInterval: 2.0, autoBuyMaxLevel: 15, autoBuyChance: 0.75 },
+            { id: 'scientist', name: 'Cientista', icon: '👨‍🔬', role: 'Pesquisa', rarity: 'epico', baseCost: 10000000, salary: 15000, boost: 0.50, desc: '+50% de renda', autoBuyInterval: 1.8, autoBuyMaxLevel: 18, autoBuyChance: 0.80 },
+            { id: 'lawyer', name: 'Advogado', icon: '⚖️', role: 'Jurídico', rarity: 'epico', baseCost: 50000000, salary: 60000, boost: 0.60, desc: '+60% de renda', autoBuyInterval: 1.5, autoBuyMaxLevel: 20, autoBuyChance: 0.85 },
+            { id: 'investor', name: 'Investidor', icon: '💹', role: 'Investimentos', rarity: 'epico', baseCost: 150000000, salary: 150000, boost: 0.70, desc: '+70% de renda', autoBuyInterval: 1.3, autoBuyMaxLevel: 22, autoBuyChance: 0.88 },
+            { id: 'hacker', name: 'Hacker Ético', icon: '🕵️', role: 'Segurança', rarity: 'epico', baseCost: 400000000, salary: 400000, boost: 0.80, desc: '+80% de renda', autoBuyInterval: 1.2, autoBuyMaxLevel: 24, autoBuyChance: 0.90 },
+
+            // LENDÁRIO (5)
+            { id: 'ceo', name: 'CEO', icon: '🎩', role: 'Chief Executive', rarity: 'lendario', baseCost: 200000000, salary: 300000, boost: 0.75, desc: '+75% de renda', autoBuyInterval: 1.0, autoBuyMaxLevel: 25, autoBuyChance: 0.90 },
+            { id: 'celebrity', name: 'Celebridade', icon: '🌟', role: 'Marketing', rarity: 'lendario', baseCost: 1000000000, salary: 1500000, boost: 0.90, desc: '+90% de renda', autoBuyInterval: 0.8, autoBuyMaxLevel: 30, autoBuyChance: 0.95 },
+            { id: 'genius', name: 'Gênio Bilionário', icon: '🧠', role: 'Visão', rarity: 'lendario', baseCost: 5000000000, salary: 8000000, boost: 1.20, desc: '+120% de renda', autoBuyInterval: 0.5, autoBuyMaxLevel: 35, autoBuyChance: 0.98 },
+            { id: 'president', name: 'Presidente', icon: '🏛️', role: 'Política', rarity: 'lendario', baseCost: 20000000000, salary: 30000000, boost: 1.50, desc: '+150% de renda', autoBuyInterval: 0.4, autoBuyMaxLevel: 38, autoBuyChance: 0.99 },
+            { id: 'king', name: 'Rei do Mundo', icon: '👑', role: 'Monarquia', rarity: 'lendario', baseCost: 100000000000, salary: 150000000, boost: 2.00, desc: '+200% de renda', autoBuyInterval: 0.3, autoBuyMaxLevel: 40, autoBuyChance: 1.0 },
+
+            // MÍTICO (3)
+            { id: 'elon', name: 'Elon Musk', icon: '🚀', role: 'Visionário', rarity: 'mitico', baseCost: 50000000000, salary: 50000000, boost: 2.00, desc: '+200% de renda', autoBuyInterval: 0.3, autoBuyMaxLevel: 50, autoBuyChance: 1.0 },
+            { id: 'bezos', name: 'Jeff Bezos', icon: '📦', role: 'Império', rarity: 'mitico', baseCost: 100000000000, salary: 100000000, boost: 3.00, desc: '+300% de renda', autoBuyInterval: 0.2, autoBuyMaxLevel: 50, autoBuyChance: 1.0 },
+            { id: 'buffett', name: 'Warren Buffett', icon: '📈', role: 'Investidor', rarity: 'mitico', baseCost: 250000000000, salary: 250000000, boost: 5.00, desc: '+500% de renda', autoBuyInterval: 0.1, autoBuyMaxLevel: 50, autoBuyChance: 1.0 },
+
+            // DIVINO (2) - APENAS DA ROLETA
+            { id: 'god', name: 'Deus do Dinheiro', icon: '⚡', role: 'Divindade', rarity: 'divino', baseCost: Infinity, salary: 0, boost: 50.00, desc: '+5000% de renda', autoBuyInterval: 0.05, autoBuyMaxLevel: 50, autoBuyChance: 1.0, rouletteOnly: true },
+            { id: 'chronos', name: 'Senhor do Tempo', icon: '⏳', role: 'Divindade', rarity: 'divino', baseCost: Infinity, salary: 0, boost: 100.00, desc: '+10000% de renda', autoBuyInterval: 0.02, autoBuyMaxLevel: 50, autoBuyChance: 1.0, rouletteOnly: true }
+        ];
+
+        // ===== CARROS =====
+        const CARS = [
+            { id: 'car1', name: 'Fiat Uno', icon: '🚗', category: 'Básico', price: 5000, desc: 'O clássico.', perk: '+2% renda', incomeBoost: 0.02 },
+            { id: 'car2', name: 'Honda Civic', icon: '🚙', category: 'Sedan', price: 50000, desc: 'Confiável.', perk: '+3% renda', incomeBoost: 0.03 },
+            { id: 'car3', name: 'Toyota Corolla', icon: '🚗', category: 'Sedan Premium', price: 150000, desc: 'Qualidade japonesa.', perk: '+4% renda', incomeBoost: 0.04 },
+            { id: 'car4', name: 'Ford Mustang', icon: '🏎️', category: 'Esportivo', price: 500000, desc: 'Muscle car.', perk: '+6% renda', incomeBoost: 0.06 },
+            { id: 'car5', name: 'Porsche 911', icon: '🏎️', category: 'Esportivo Alemão', price: 2000000, desc: 'Ícone.', perk: '+10% renda', incomeBoost: 0.10 },
+            { id: 'car6', name: 'Ferrari F8', icon: '🏎️', category: 'Supercarro', price: 10000000, desc: 'Vermelho Ferrari.', perk: '+15% renda', incomeBoost: 0.15 },
+            { id: 'car7', name: 'Lamborghini Aventador', icon: '🏎️', category: 'Supercarro', price: 25000000, desc: 'Touro furioso.', perk: '+20% renda', incomeBoost: 0.20 },
+            { id: 'car8', name: 'Bugatti Chiron', icon: '🏎️', category: 'Hipercarro', price: 150000000, desc: '420 km/h.', perk: '+30% renda', incomeBoost: 0.30 },
+            { id: 'car9', name: 'Rolls-Royce Phantom', icon: '🚘', category: 'Ultra Luxo', price: 500000000, desc: 'Elegância.', perk: '+50% renda', incomeBoost: 0.50 },
+            { id: 'car10', name: 'Pagani Huayra', icon: '🏎️', category: 'Hipercarro', price: 2000000000, desc: 'Arte italiana.', perk: '+75% renda', incomeBoost: 0.75 },
+            { id: 'car11', name: 'Koenigsegg Jesko', icon: '🏎️', category: 'Hipercarro', price: 10000000000, desc: '500 km/h.', perk: '+100% renda', incomeBoost: 1.00 },
+            { id: 'car12', name: 'Deus Ex Machina', icon: '🏎️', category: 'Divino', price: 100000000000, desc: 'Carro dos deuses.', perk: '+500% renda', incomeBoost: 5.00 }
+        ];
+
+        // ===== IMÓVEIS =====
+        const HOUSES = [
+            { id: 'house1', name: 'Studio', icon: '🏠', category: 'Popular', price: 200000, desc: 'Compacto.', perk: '+3% renda', incomeBoost: 0.03 },
+            { id: 'house2', name: 'Casa Térrea', icon: '🏡', category: 'Residencial', price: 500000, desc: 'Quintal.', perk: '+5% renda', incomeBoost: 0.05 },
+            { id: 'house3', name: 'Sobrado Luxo', icon: '🏘️', category: 'Alto Padrão', price: 2000000, desc: '3 andares.', perk: '+8% renda', incomeBoost: 0.08 },
+            { id: 'house4', name: 'Casa Condomínio', icon: '🏰', category: 'Condomínio', price: 5000000, desc: 'Segurança 24h.', perk: '+12% renda', incomeBoost: 0.12 },
+            { id: 'house5', name: 'Mansão', icon: '🏰', category: 'Mansão', price: 20000000, desc: '20 quartos.', perk: '+20% renda', incomeBoost: 0.20 },
+            { id: 'house6', name: 'Cobertura Duplex', icon: '🌆', category: 'Cobertura', price: 50000000, desc: 'Vista 360°.', perk: '+30% renda', incomeBoost: 0.30 },
+            { id: 'house7', name: 'Villa Toscana', icon: '🏛️', category: 'Villa', price: 200000000, desc: 'Arquitetura italiana.', perk: '+50% renda', incomeBoost: 0.50 },
+            { id: 'house8', name: 'Castelo Medieval', icon: '🏰', category: 'Castelo', price: 1000000000, desc: '500 anos.', perk: '+80% renda', incomeBoost: 0.80 },
+            { id: 'house9', name: 'Ilha Privada', icon: '🏝️', category: 'Ilha', price: 5000000000, desc: 'Sua nação.', perk: '+150% renda', incomeBoost: 1.50 },
+            { id: 'house10', name: 'Palácio Real', icon: '👑', category: 'Palácio', price: 50000000000, desc: 'Residência de reis.', perk: '+300% renda', incomeBoost: 3.00 },
+            { id: 'house11', name: 'Cidade Submarina', icon: '🌊', category: 'Divino', price: 500000000000, desc: 'Cidade no fundo do mar.', perk: '+800% renda', incomeBoost: 8.00 }
+        ];
+
+        // ===== IATES =====
+        const YACHTS = [
+            { id: 'yacht1', name: 'Lancha Rápida', icon: '🚤', category: 'Lancha', price: 500000, desc: 'Fim de semana.', perk: '+5% renda', incomeBoost: 0.05 },
+            { id: 'yacht2', name: 'Iate 50 Pés', icon: '⛵', category: 'Iate Médio', price: 5000000, desc: '3 cabines.', perk: '+10% renda', incomeBoost: 0.10 },
+            { id: 'yacht3', name: 'Iate 100 Pés', icon: '🛥️', category: 'Iate Grande', price: 50000000, desc: 'Jacuzzi.', perk: '+20% renda', incomeBoost: 0.20 },
+            { id: 'yacht4', name: 'Super Iate', icon: '🛳️', category: 'Super Iate', price: 500000000, desc: 'Heliponto.', perk: '+40% renda', incomeBoost: 0.40 },
+            { id: 'yacht5', name: 'Mega Iate', icon: '🛳️', category: 'Mega Iate', price: 5000000000, desc: '200 metros.', perk: '+80% renda', incomeBoost: 0.80 },
+            { id: 'jet1', name: 'Jatinho Executivo', icon: '✈️', category: 'Jato', price: 20000000, desc: '8 lugares.', perk: '+15% renda', incomeBoost: 0.15 },
+            { id: 'jet2', name: 'Gulfstream G650', icon: '🛩️', category: 'Jato Premium', price: 300000000, desc: 'Intercontinental.', perk: '+35% renda', incomeBoost: 0.35 },
+            { id: 'jet3', name: 'Boeing 737 Privado', icon: '✈️', category: 'Jato Comercial', price: 2000000000, desc: 'Avião particular.', perk: '+70% renda', incomeBoost: 0.70 },
+            { id: 'jet4', name: 'Airbus A380 VIP', icon: '🛫', category: 'Jato Gigante', price: 20000000000, desc: 'O maior do mundo.', perk: '+150% renda', incomeBoost: 1.50 },
+            { id: 'spaceyacht', name: 'Iate Espacial', icon: '🛸', category: 'Divino', price: 200000000000, desc: 'Nave espacial.', perk: '+500% renda', incomeBoost: 5.00 }
+        ];
+
+        // ===== UPGRADES =====
+        const UPGRADES = [
+            { id: 'marketing', name: 'Marketing Digital', icon: '📢', desc: '+25% renda/nível', baseCost: 500, multiplier: 1.5, effect: { type: 'incomeMultiplier', value: 0.25 }, maxLevel: 20 },
+            { id: 'automation', name: 'Automação Industrial', icon: '🤖', desc: '+50% renda/nível', baseCost: 5000, multiplier: 1.8, effect: { type: 'incomeMultiplier', value: 0.5 }, maxLevel: 15 },
+            { id: 'auto_buy', name: 'Rede de Compras Auto', icon: '🛒', desc: '+20% velocidade auto/nível', baseCost: 10000, multiplier: 1.7, effect: { type: 'autoBuySpeed', value: 0.20 }, maxLevel: 15 },
+            { id: 'clicks', name: 'Clique Poderoso', icon: '👆', desc: '+R$10/clique/nível', baseCost: 200, multiplier: 1.4, effect: { type: 'clickBonus', value: 10 }, maxLevel: 30 },
+            { id: 'efficiency', name: 'Eficiência', icon: '⚡', desc: '-10% salários/nível', baseCost: 50000, multiplier: 2, effect: { type: 'salaryReduction', value: 0.10 }, maxLevel: 5 },
+            { id: 'reputation', name: 'Reputação Global', icon: '⭐', desc: '+30% renda/nível', baseCost: 1000000, multiplier: 2.5, effect: { type: 'incomeMultiplier', value: 0.30 }, maxLevel: 10 },
+            { id: 'ai_boost', name: 'IA de Otimização', icon: '🧠', desc: '+100% renda/nível', baseCost: 100000000, multiplier: 3, effect: { type: 'incomeMultiplier', value: 1.0 }, maxLevel: 5 },
+            { id: 'luck', name: 'Sorte Divina', icon: '🍀', desc: '+1 giro grátis a cada 10min/nível', baseCost: 10000000, multiplier: 2, effect: { type: 'rouletteLuck', value: 1 }, maxLevel: 5 }
+        ];
+
+        // ===== AÇÕES =====
+        const STOCKS = [
+            { symbol: 'TECH', name: 'TechCorp', basePrice: 150, volatility: 0.15 },
+            { symbol: 'ENER', name: 'Energia S.A.', basePrice: 80, volatility: 0.10 },
+            { symbol: 'FOOD', name: 'FoodChain', basePrice: 45, volatility: 0.08 },
+            { symbol: 'BANK', name: 'Banco Central', basePrice: 200, volatility: 0.12 },
+            { symbol: 'SPCE', name: 'SpaceX Corp', basePrice: 500, volatility: 0.25 },
+            { symbol: 'CRYP', name: 'CryptoCoin', basePrice: 1000, volatility: 0.40 },
+            { symbol: 'AI', name: 'AI Global Inc', basePrice: 5000, volatility: 0.30 },
+            { symbol: 'QUANT', name: 'Quantum Labs', basePrice: 10000, volatility: 0.50 }
+        ];
+
+        // ===== PRÊMIOS DA ROLETA =====
+        const ROULETTE_PRIZES = [
+            { id: 'cash_small', name: 'R$ 100', emoji: '💰', weight: 20, rarity: 'comum', color: '#ff4757', apply: () => { state.money += 100; } },
+            { id: 'cash_medium', name: 'R$ 1.000', emoji: '💵', weight: 15, rarity: 'comum', color: '#ff8c42', apply: () => { state.money += 1000; } },
+            { id: 'cash_big', name: 'R$ 10.000', emoji: '💸', weight: 12, rarity: 'raro', color: '#ffd700', apply: () => { state.money += 10000; } },
+            { id: 'cash_huge', name: 'R$ 100.000', emoji: '💎', weight: 8, rarity: 'epico', color: '#84cc16', apply: () => { state.money += 100000; } },
+            { id: 'cash_mega', name: 'R$ 1.000.000', emoji: '💠', weight: 5, rarity: 'epico', color: '#00d4aa', apply: () => { state.money += 1000000; } },
+            { id: 'cash_giga', name: 'R$ 10.000.000', emoji: '🏆', weight: 3, rarity: 'lendario', color: '#4a9eff', apply: () => { state.money += 10000000; } },
+            { id: 'cash_tera', name: 'R$ 1.000.000.000', emoji: '👑', weight: 1.5, rarity: 'lendario', color: '#a855f7', apply: () => { state.money += 1000000000; } },
+            { id: 'cash_divine', name: 'R$ 100.000.000.000', emoji: '⚡', weight: 0.3, rarity: 'divino', color: '#ff00ff', apply: () => { state.money += 100000000000; } },
+            { id: 'spin_1', name: '+1 Giro', emoji: '🎰', weight: 10, rarity: 'comum', color: '#ec4899', apply: () => { state.spins += 1; } },
+            { id: 'spin_5', name: '+5 Giros', emoji: '🎟️', weight: 5, rarity: 'raro', color: '#ff00ff', apply: () => { state.spins += 5; } },
+            { id: 'spin_20', name: '+20 Giros', emoji: '🎫', weight: 2, rarity: 'epico', color: '#8b5cf6', apply: () => { state.spins += 20; } },
+            { id: 'emp_worker', name: '5 Funcionários Comuns', emoji: '👷', weight: 6, rarity: 'raro', color: '#06b6d4', apply: () => { state.employees['worker'] = (state.employees['worker'] || 0) + 5; } },
+            { id: 'emp_manager', name: '3 Gerentes', emoji: '👔', weight: 4, rarity: 'raro', color: '#10b981', apply: () => { state.employees['manager'] = (state.employees['manager'] || 0) + 3; } },
+            { id: 'emp_ceo', name: '1 CEO', emoji: '🎩', weight: 3, rarity: 'epico', color: '#f59e0b', apply: () => { state.employees['ceo'] = (state.employees['ceo'] || 0) + 1; } },
+            { id: 'emp_elon', name: 'ELON MUSK', emoji: '🚀', weight: 1, rarity: 'lendario', color: '#dc2626', apply: () => { state.employees['elon'] = (state.employees['elon'] || 0) + 1; } },
+            { id: 'emp_god', name: 'DEUS DO DINHEIRO', emoji: '⚡', weight: 0.2, rarity: 'divino', color: '#ff00ff', apply: () => { state.employees['god'] = (state.employees['god'] || 0) + 1; } },
+            { id: 'emp_chronos', name: 'SENHOR DO TEMPO', emoji: '⏳', weight: 0.1, rarity: 'divino', color: '#ffd700', apply: () => { state.employees['chronos'] = (state.employees['chronos'] || 0) + 1; } }
+        ];
+
+        // ===== CONQUISTAS =====
+        const ACHIEVEMENTS = [
+            { id: 'first_biz', name: 'Empreendedor', desc: '1º negócio', icon: '🏪' },
+            { id: 'thousand', name: 'Milhar', desc: 'R$ 1.000', icon: '💰' },
+            { id: 'million', name: 'Milionário', desc: 'R$ 1.000.000', icon: '💎' },
+            { id: 'billion', name: 'Bilionário', desc: 'R$ 1 bilhão', icon: '👑' },
+            { id: 'trillion', name: 'Trilionário', desc: 'R$ 1 trilhão', icon: '🌟' },
+            { id: 'first_spin', name: 'Sortudo', desc: '1º giro na roleta', icon: '🎰' },
+            { id: 'spin_10', name: 'Viciado em Sorte', desc: '10 giros', icon: '🎟️' },
+            { id: 'spin_100', name: 'Mestre da Roleta', desc: '100 giros', icon: '🎯' },
+            { id: 'god_hired', name: 'Poder Divino', desc: 'Contrate o Deus do Dinheiro', icon: '⚡' },
+            { id: 'chronos_hired', name: 'Senhor do Tempo', desc: 'Contrate Chronos', icon: '⏳' },
+            { id: 'divine_win', name: 'Favorito dos Deuses', desc: 'Ganhe um prêmio divino', icon: '💫' },
+            { id: 'first_employee', name: 'Chefe', desc: '1º funcionário', icon: '👥' },
+            { id: 'first_car', name: 'Motorista', desc: '1º carro', icon: '🚗' },
+            { id: 'first_house', name: 'Proprietário', desc: '1º imóvel', icon: '🏠' },
+            { id: 'first_yacht', name: 'Navegante', desc: '1º iate', icon: '🛥️' },
+            { id: 'all_biz', name: 'Império Completo', desc: 'Todos os negócios', icon: '🏰' },
+            { id: 'level10', name: 'Nível 10', desc: 'Alcance o nível 10', icon: '⭐' }
+        ];
+
+        const LEVELS = [
+            { xp: 0, title: 'Iniciante' }, { xp: 100, title: 'Aprendiz' },
+            { xp: 300, title: 'Empreendedor' }, { xp: 600, title: 'Empresário' },
+            { xp: 1000, title: 'Magnata' }, { xp: 2000, title: 'Bilionário' },
+            { xp: 5000, title: 'Tycoon' }, { xp: 10000, title: 'Imperador' },
+            { xp: 25000, title: 'Lenda' }, { xp: 50000, title: 'Imortal' }
+        ];
+
+        // ===== ESTADO =====
+        const state = {
+            money: JSON.parse(localStorage.getItem('meu_money') || '0'),
+            totalProfit: JSON.parse(localStorage.getItem('meu_totalProfit') || '0'),
+            clicks: JSON.parse(localStorage.getItem('meu_clicks') || '0'),
+            level: JSON.parse(localStorage.getItem('meu_level') || '0'),
+            xp: JSON.parse(localStorage.getItem('meu_xp') || '0'),
+            businesses: JSON.parse(localStorage.getItem('meu_businesses') || '{}'),
+            employees: JSON.parse(localStorage.getItem('meu_employees') || '{}'),
+            upgrades: JSON.parse(localStorage.getItem('meu_upgrades') || '{}'),
+            cars: JSON.parse(localStorage.getItem('meu_cars') || '{}'),
+            houses: JSON.parse(localStorage.getItem('meu_houses') || '{}'),
+            yachts: JSON.parse(localStorage.getItem('meu_yachts') || '{}'),
+            stocks: JSON.parse(localStorage.getItem('meu_stocks') || '{}'),
+            stockPrices: JSON.parse(localStorage.getItem('meu_stockPrices') || 'null') || {},
+            achievements: JSON.parse(localStorage.getItem('meu_achievements') || '[]'),
+            log: JSON.parse(localStorage.getItem('meu_log') || '[]'),
+            autoPurchases: JSON.parse(localStorage.getItem('meu_autoPurchases') || '0'),
+            autoRevenue: JSON.parse(localStorage.getItem('meu_autoRevenue') || '0'),
+            spins: JSON.parse(localStorage.getItem('meu_spins') || '5'), // Começa com 5 giros grátis
+            totalSpins: JSON.parse(localStorage.getItem('meu_totalSpins') || '0'),
+            isSpinning: false,
+            wheelRotation: JSON.parse(localStorage.getItem('meu_wheelRotation') || '0'),
+            lastSave: Date.now()
+        };
+
+        STOCKS.forEach(s => {
+            if (!state.stockPrices[s.symbol]) {
+                state.stockPrices[s.symbol] = { price: s.basePrice, change: 0 };
+            }
+        });
+
+        const employeeTimers = {};
+
+        // ===== PERSISTÊNCIA =====
+        function save() {
+            ['money', 'totalProfit', 'clicks', 'level', 'xp', 'businesses', 'employees', 'upgrades', 'cars', 'houses', 'yachts', 'stocks', 'stockPrices', 'achievements', 'log', 'autoPurchases', 'autoRevenue', 'spins', 'totalSpins', 'wheelRotation'].forEach(k => {
+                localStorage.setItem('meu_' + k, JSON.stringify(state[k]));
+            });
+            localStorage.setItem('meu_log', JSON.stringify(state.log.slice(-100)));
+            state.lastSave = Date.now();
+        }
+
+        function fmtMoney(v) {
+            if (v >= 1e15) return 'R$ ' + (v / 1e15).toFixed(2) + 'Q';
+            if (v >= 1e12) return 'R$ ' + (v / 1e12).toFixed(2) + 'T';
+            if (v >= 1e9) return 'R$ ' + (v / 1e9).toFixed(2) + 'B';
+            if (v >= 1e6) return 'R$ ' + (v / 1e6).toFixed(2) + 'M';
+            if (v >= 1e3) return 'R$ ' + (v / 1e3).toFixed(2) + 'K';
+            return 'R$ ' + v.toFixed(2);
+        }
+
+        // ===== CÁLCULOS =====
+        function getBizLevel(id) { return state.businesses[id] || 0; }
+        function getBizCost(biz) {
+            const lvl = getBizLevel(biz.id);
+            if (lvl >= biz.maxLevel) return Infinity;
+            return biz.baseCost * Math.pow(biz.costMultiplier, lvl);
+        }
+        function getBizIncome(biz) { return biz.baseIncome * getBizLevel(biz.id); }
+        function getUpgLevel(id) { return state.upgrades[id] || 0; }
+        function getUpgCost(upg) {
+            const lvl = getUpgLevel(upg.id);
+            if (lvl >= upg.maxLevel) return Infinity;
+            return upg.baseCost * Math.pow(upg.multiplier, lvl);
+        }
+        function getEmpCount(id) { return state.employees[id] || 0; }
+        function getEmpCost(emp) {
+            if (emp.rouletteOnly) return Infinity;
+            return emp.baseCost * Math.pow(1.6, getEmpCount(emp.id));
+        }
+
+        function getLuxuryBoost() {
+            let boost = 0;
+            CARS.forEach(c => { if (state.cars[c.id]) boost += c.incomeBoost; });
+            HOUSES.forEach(h => { if (state.houses[h.id]) boost += h.incomeBoost; });
+            YACHTS.forEach(y => { if (state.yachts[y.id]) boost += y.incomeBoost; });
+            return boost;
+        }
+
+        function getIncomeMultiplier() {
+            let mult = 1 + getLuxuryBoost();
+            UPGRADES.forEach(u => {
+                if (u.effect.type === 'incomeMultiplier') {
+                    mult += getUpgLevel(u.id) * u.effect.value;
+                }
+            });
+            EMPLOYEES.forEach(e => {
+                mult += getEmpCount(e.id) * e.boost;
+            });
+            return mult;
+        }
+
+        function getClickBonus() {
+            let bonus = 1;
+            UPGRADES.forEach(u => {
+                if (u.effect.type === 'clickBonus') bonus += getUpgLevel(u.id) * u.effect.value;
+            });
+            return bonus;
+        }
+
+        function getSalaryReduction() {
+            let red = 0;
+            UPGRADES.forEach(u => {
+                if (u.effect.type === 'salaryReduction') red += getUpgLevel(u.id) * u.effect.value;
+            });
+            return Math.min(0.5, red);
+        }
+
+        function getAutoBuySpeedMultiplier() {
+            let mult = 1;
+            UPGRADES.forEach(u => {
+                if (u.effect.type === 'autoBuySpeed') mult += getUpgLevel(u.id) * u.effect.value;
+            });
+            return mult;
+        }
+
+        function getTotalIncome() {
+            let total = 0;
+            BUSINESSES.forEach(b => total += getBizIncome(b));
+            return total * getIncomeMultiplier();
+        }
+
+        function getTotalSalary() {
+            let total = 0;
+            EMPLOYEES.forEach(e => total += e.salary * getEmpCount(e.id));
+            return total * (1 - getSalaryReduction());
+        }
+
+        function getNetIncome() { return getTotalIncome() - getTotalSalary(); }
+        function getTotalEmployeeCount() { return Object.values(state.employees).reduce((a, b) => a + b, 0); }
+
+        // ===== XP =====
+        function addXP(amount) {
+            state.xp += amount;
+            while (state.level < LEVELS.length - 1 && state.xp >= LEVELS[state.level + 1].xp) {
+                state.level++;
+                state.xp -= LEVELS[state.level].xp;
+                log(`⭐ Nível ${state.level + 1}: ${LEVELS[state.level].title}!`, 'level');
+                showToast(`⭐ Nível ${state.level + 1}!`, 'gold');
+            }
+        }
+
+        function log(msg, type = '') {
+            state.log.push({ msg, type, time: new Date().toLocaleTimeString('pt-BR') });
+            if (state.log.length > 100) state.log.shift();
+        }
+
+        function renderLog() {
+            const c = document.getElementById('logContainer');
+            if (!c) return;
+            c.innerHTML = state.log.slice().reverse().slice(0, 60).map(l =>
+                `<div class="log-line ${l.type}">[${l.time}] ${l.msg}</div>`
+            ).join('');
+        }
+
+        // ===== AUTO-COMPRA =====
+        function processAutoBuys(delta) {
+            EMPLOYEES.forEach(emp => {
+                const count = getEmpCount(emp.id);
+                if (count === 0) return;
+                if (!employeeTimers[emp.id]) {
+                    employeeTimers[emp.id] = { elapsed: 0, totalPurchases: 0, totalRevenue: 0 };
+                }
+                const timer = employeeTimers[emp.id];
+                const speedMult = getAutoBuySpeedMultiplier();
+                const effectiveInterval = emp.autoBuyInterval / (count * speedMult);
+                timer.elapsed += delta;
+                while (timer.elapsed >= effectiveInterval) {
+                    timer.elapsed -= effectiveInterval;
+                    for (let i = 0; i < count; i++) {
+                        if (Math.random() > emp.autoBuyChance) continue;
+                        tryAutoBuy(emp);
+                    }
+                }
+            });
+        }
+
+        function tryAutoBuy(emp) {
+            const candidates = BUSINESSES.filter(b => {
+                const lvl = getBizLevel(b.id);
+                if (lvl >= emp.autoBuyMaxLevel) return false;
+                if (lvl >= b.maxLevel) return false;
+                return true;
+            });
+            if (candidates.length === 0) return;
+            candidates.sort((a, b) => getBizCost(a) - getBizCost(b));
+            const maxIndex = Math.min(3, candidates.length - 1);
+            const biz = candidates[Math.floor(Math.random() * (maxIndex + 1))];
+            const cost = getBizCost(biz);
+            if (cost > state.money * 0.5) return;
+            state.money -= cost;
+            state.businesses[biz.id] = (state.businesses[biz.id] || 0) + 1;
+            state.autoPurchases++;
+            const incomeGain = biz.baseIncome * getIncomeMultiplier();
+            state.autoRevenue += incomeGain;
+            state.totalProfit += incomeGain;
+            if (employeeTimers[emp.id]) {
+                employeeTimers[emp.id].totalPurchases++;
+                employeeTimers[emp.id].totalRevenue += incomeGain;
+            }
+            log(`🤖 ${emp.name} comprou ${biz.name} (Nv ${state.businesses[biz.id]})`, 'auto-buy');
+            scheduleUIRefresh();
+            checkAchievements();
+        }
+
+        // ===== AÇÕES MANUAIS =====
+        function manualClick() {
+            const b = getClickBonus();
+            state.money += b;
+            state.clicks++;
+            state.totalProfit += b;
+            addXP(1);
+            updateAll();
+            checkAchievements();
+        }
+
+        function buyBiz(id) {
+            const biz = BUSINESSES.find(b => b.id === id);
+            const cost = getBizCost(biz);
+            if (state.money < cost) { showToast('❌ Dinheiro insuficiente', 'error'); return; }
+            state.money -= cost;
+            state.businesses[id] = (state.businesses[id] || 0) + 1;
+            log(`🏢 ${biz.name} (Nv ${state.businesses[id]})`, 'expense');
+            addXP(5);
+            updateAll(); checkAchievements();
+        }
+
+        function buyEmp(id) {
+            const emp = EMPLOYEES.find(e => e.id === id);
+            if (emp.rouletteOnly) { showToast('🎰 Apenas da roleta!', 'error'); return; }
+            const cost = getEmpCost(emp);
+            if (state.money < cost) { showToast('❌ Dinheiro insuficiente', 'error'); return; }
+            state.money -= cost;
+            state.employees[id] = (state.employees[id] || 0) + 1;
+            log(`👥 ${emp.name} contratado!`, 'expense');
+            addXP(15);
+            updateAll(); checkAchievements();
+            showToast(`✅ ${emp.name}!`, emp.rarity === 'mitico' ? 'mitico' : 'success');
+        }
+
+        function buyUpg(id) {
+            const upg = UPGRADES.find(u => u.id === id);
+            const cost = getUpgCost(upg);
+            if (state.money < cost) { showToast('❌ Dinheiro insuficiente', 'error'); return; }
+            state.money -= cost;
+            state.upgrades[id] = (state.upgrades[id] || 0) + 1;
+            log(`⬆️ ${upg.name}`, 'expense');
+            addXP(10);
+            updateAll(); checkAchievements();
+        }
+
+        function buyLuxury(type, id) {
+            const list = type === 'cars' ? CARS : type === 'houses' ? HOUSES : YACHTS;
+            const item = list.find(x => x.id === id);
+            if (!item || state[type][id]) return;
+            if (state.money < item.price) { showToast('❌ Dinheiro insuficiente', 'error'); return; }
+            state.money -= item.price;
+            state[type][id] = true;
+            log(`💎 ${item.name}`, 'luxury');
+            addXP(50);
+            updateAll(); checkAchievements();
+        }
+
+        function buyStock(symbol) {
+            const price = state.stockPrices[symbol].price;
+            if (state.money < price) { showToast('❌ Dinheiro insuficiente', 'error'); return; }
+            state.money -= price;
+            state.stocks[symbol] = (state.stocks[symbol] || 0) + 1;
+            log(`📈 Comprou 1 ${symbol}`, 'expense');
+            updateAll();
+        }
+
+        function sellStock(symbol) {
+            if (!state.stocks[symbol]) { showToast('❌ Sem ações', 'error'); return; }
+            const price = state.stockPrices[symbol].price;
+            state.money += price;
+            state.stocks[symbol]--;
+            state.totalProfit += price;
+            log(`📉 Vendeu 1 ${symbol}`, 'income');
+            updateAll();
+        }
+
+        // ===== ROLETA =====
+        function setupRoulette() {
+            // Desenhar segmentos coloridos (12 fatias)
+            const segments = document.getElementById('rouletteSegments');
+            const numSegments = 12;
+            let labelsHTML = '';
+            for (let i = 0; i < numSegments; i++) {
+                const angle = (i * 360 / numSegments);
+                const prize = ROULETTE_PRIZES[i % ROULETTE_PRIZES.length];
+                // Posicionar label
+                const rad = (angle + 360 / numSegments / 2) * Math.PI / 180;
+                const x = 50 + Math.cos(rad - Math.PI / 2) * 38;
+                const y = 50 + Math.sin(rad - Math.PI / 2) * 38;
+                labelsHTML += `<div class="roulette-segment-label" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%)">${prize.emoji}</div>`;
+            }
+            segments.innerHTML = labelsHTML;
+
+            // Lista de prêmios
+            const prizesContainer = document.getElementById('roulettePrizes');
+            const totalWeight = ROULETTE_PRIZES.reduce((a, p) => a + p.weight, 0);
+            prizesContainer.innerHTML = ROULETTE_PRIZES.map(p => {
+                const chance = ((p.weight / totalWeight) * 100).toFixed(2);
+                const cls = p.rarity === 'divino' ? 'divine' : p.rarity === 'lendario' ? 'legendary' : '';
+                return `<div class="prize-item ${cls}">
+            <div class="p-icon">${p.emoji}</div>
+            <div class="p-info">
+                <div class="p-name">${p.name}</div>
+                <div class="p-chance">${chance}% • ${p.rarity.toUpperCase()}</div>
+            </div>
+        </div>`;
+            }).join('');
+        }
+
+        function spinRoulette() {
+            if (state.isSpinning) return;
+            if (state.spins <= 0) {
+                showToast('❌ Sem giros! Compre mais abaixo.', 'error');
+                return;
+            }
+
+            state.isSpinning = true;
+            state.spins--;
+            state.totalSpins++;
+            document.getElementById('spinBtn').disabled = true;
+            document.getElementById('spinsAvailable').textContent = state.spins;
+            document.getElementById('spinsBadge').textContent = state.spins;
+            document.getElementById('spinsValue').textContent = state.spins;
+            updateAll();
+
+            // Escolher prêmio por peso
+            const totalWeight = ROULETTE_PRIZES.reduce((a, p) => a + p.weight, 0);
+            let rand = Math.random() * totalWeight;
+            let prize = ROULETTE_PRIZES[0];
+            for (const p of ROULETTE_PRIZES) {
+                rand -= p.weight;
+                if (rand <= 0) { prize = p; break; }
+            }
+
+            // Calcular rotação: prêmio index + voltas extras
+            const prizeIndex = ROULETTE_PRIZES.indexOf(prize);
+            const numSegments = 12;
+            const segmentAngle = 360 / numSegments;
+            // Cada fatia tem 30 graus. Centro da fatia = index * 30 + 15
+            const targetAngle = 360 - (prizeIndex % numSegments) * segmentAngle - segmentAngle / 2;
+            const extraSpins = 5 + Math.floor(Math.random() * 3);
+            const totalRotation = state.wheelRotation + extraSpins * 360 + targetAngle - (state.wheelRotation % 360);
+
+            const wheel = document.getElementById('rouletteWheel');
+            wheel.style.transition = 'transform 5s cubic-bezier(.17,.67,.12,1)';
+            wheel.style.transform = `rotate(${totalRotation}deg)`;
+            state.wheelRotation = totalRotation;
+
+            // Aplicar prêmio após 5s
+            setTimeout(() => {
+                prize.apply();
+                log(`🎰 Ganhou: ${prize.emoji} ${prize.name}`, prize.rarity === 'divino' ? 'divine' : 'roulette');
+                showPrizeModal(prize);
+                state.isSpinning = false;
+                document.getElementById('spinBtn').disabled = false;
+                updateAll();
+                checkAchievements();
+
+                // Reflexo: se ganhou funcionário, mostra no toast
+                if (prize.id.startsWith('emp_')) {
+                    showToast(`🎉 ${prize.name} contratado!`, prize.rarity === 'divino' ? 'divine' : 'gold');
+                }
+                if (prize.rarity === 'divino') {
+                    showToast(`⚡ PRÊMIO DIVINO: ${prize.name}!`, 'divine');
+                }
+            }, 5100);
+        }
+
+        function showPrizeModal(prize) {
+            document.getElementById('prizeEmoji').textContent = prize.emoji;
+            document.getElementById('prizeTitle').textContent = prize.name;
+            document.getElementById('prizeDesc').textContent = `Você ganhou ${prize.name}!`;
+            const rarity = document.getElementById('prizeRarity');
+            rarity.textContent = prize.rarity.toUpperCase();
+            const colors = { comum: '#8892b0', raro: '#4a9eff', epico: '#a855f7', lendario: '#ffd700', divino: '#ff00ff' };
+            rarity.style.color = colors[prize.rarity];
+            document.getElementById('rouletteResultModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('rouletteResultModal').classList.remove('active');
+        }
+
+        function buySpins(qty) {
+            const prices = { 1: 1000, 5: 4000, 20: 15000 };
+            const price = prices[qty];
+            if (state.money < price) { showToast('❌ Dinheiro insuficiente', 'error'); return; }
+            state.money -= price;
+            state.spins += qty;
+            log(`🎰 Comprou ${qty} giro(s)`, 'expense');
+            updateAll();
+            showToast(`✅ +${qty} giro(s)!`, 'gold');
+        }
+
+        // ===== RENDER =====
+        let refreshScheduled = false;
+        function scheduleUIRefresh() {
+            if (refreshScheduled) return;
+            refreshScheduled = true;
+            requestAnimationFrame(() => {
+                refreshScheduled = false;
+                updateAll();
+            });
+        }
+
+        function updateAll() {
+            document.getElementById('moneyValue').textContent = fmtMoney(state.money);
+            document.getElementById('incomeValue').textContent = fmtMoney(getTotalIncome());
+            document.getElementById('autoIncomeValue').textContent = fmtMoney(state.autoRevenue);
+            document.getElementById('spinsValue').textContent = state.spins;
+            document.getElementById('spinsBadge').textContent = state.spins;
+            document.getElementById('spinsAvailable').textContent = state.spins;
+            document.getElementById('spinBtn').disabled = state.isSpinning || state.spins <= 0;
+
+            document.getElementById('statBusinesses').textContent = Object.values(state.businesses).reduce((a, b) => a + b, 0);
+            document.getElementById('statEmployees').textContent = getTotalEmployeeCount();
+            document.getElementById('statLuxury').textContent = Object.keys(state.cars).length + Object.keys(state.houses).length + Object.keys(state.yachts).length;
+            document.getElementById('statSpins').textContent = state.totalSpins;
+            document.getElementById('clickValue').textContent = getClickBonus().toFixed(0);
+
+            const totalEmps = getTotalEmployeeCount();
+            const banner = document.getElementById('autoBanner');
+            if (totalEmps > 0) {
+                banner.style.display = 'flex';
+                document.getElementById('autoPurchases').textContent = state.autoPurchases;
+                document.getElementById('autoRevenue').textContent = fmtMoney(state.autoRevenue);
+                const activeEmps = EMPLOYEES.filter(e => getEmpCount(e.id) > 0).length;
+                document.getElementById('autoDesc').textContent = `${totalEmps} funcionário${totalEmps > 1 ? 's' : ''} (${activeEmps} tipo${activeEmps > 1 ? 's' : ''}) comprando automaticamente.`;
+            } else {
+                banner.style.display = 'none';
+            }
+
+            const lvl = LEVELS[state.level];
+            const nextLvl = LEVELS[state.level + 1];
+            document.getElementById('levelNum').textContent = state.level + 1;
+            document.getElementById('levelTitle').textContent = lvl.title;
+            if (nextLvl) {
+                document.getElementById('xpFill').style.width = Math.min(100, (state.xp / nextLvl.xp) * 100) + '%';
+                document.getElementById('xpText').textContent = `${state.xp.toFixed(0)} / ${nextLvl.xp} XP`;
+            } else {
+                document.getElementById('xpFill').style.width = '100%';
+                document.getElementById('xpText').textContent = 'MAX';
+            }
+
+            renderEmployees(); renderBusinesses(); renderUpgrades();
+            renderLuxury('cars', CARS, 'carsGrid');
+            renderLuxury('houses', HOUSES, 'housesGrid');
+            renderLuxury('yachts', YACHTS, 'yachtsGrid');
+            renderStocks(); renderAchievements(); renderLog();
+            save();
+        }
+
+        function renderEmployees() {
+            const rarities = ['divino', 'mitico', 'lendario', 'epico', 'raro', 'comum'];
+            const rarityNames = { divino: 'DIVINO', mitico: 'MÍTICO', lendario: 'LENDÁRIO', epico: 'ÉPICO', raro: 'RARO', comum: 'COMUM' };
+            const rarityIcons = { divino: '⚡', mitico: '💎', lendario: '⭐', epico: '🔮', raro: '💠', comum: '⚪' };
+
+            let html = '';
+            rarities.forEach(r => {
+                const emps = EMPLOYEES.filter(e => e.rarity === r);
+                if (emps.length === 0) return;
+                html += `<div style="grid-column:1/-1;margin:8px 0 4px;font-size:12px;font-weight:700;color:${r === 'divino' ? 'var(--divine)' : 'var(--gold)'};text-transform:uppercase;letter-spacing:1px">
+            ${rarityIcons[r]} ${rarityNames[r]} ${r === 'divino' ? '— APENAS NA ROLETA' : ''}
+        </div>`;
+                html += emps.map(e => {
+                    const count = getEmpCount(e.id);
+                    const cost = getEmpCost(e);
+                    const can = state.money >= cost && !e.rouletteOnly;
+                    const timer = employeeTimers[e.id] || { elapsed: 0 };
+                    const speedMult = getAutoBuySpeedMultiplier();
+                    const effectiveInterval = count > 0 ? e.autoBuyInterval / (count * speedMult) : e.autoBuyInterval;
+                    const progress = count > 0 ? (timer.elapsed / effectiveInterval) * 100 : 0;
+
+                    return `<div class="employee-card rarity-${e.rarity}">
+                <div class="emp-header">
+                    <div class="emp-avatar">${e.icon}</div>
+                    <div class="emp-info">
+                        <div class="emp-name">${e.name} <span class="rarity-tag ${e.rarity}">${rarityNames[e.rarity]}</span></div>
+                        <div class="emp-role">${e.role}</div>
+                        <div class="emp-boost">${e.desc}</div>
+                        <div class="emp-salary">Salário: ${e.salary === 0 ? '✨ GRÁTIS' : fmtMoney(e.salary) + '/s'}</div>
+                    </div>
+                </div>
+                ${count > 0 ? `
+                    <div class="auto-buy-info">
+                        <div class="auto-title">🤖 COMPRANDO AUTOMATICAMENTE</div>
+                        <div>A cada <b>${effectiveInterval.toFixed(3)}s</b> compra 1 negócio (até Nv ${e.autoBuyMaxLevel})</div>
+                        <div class="auto-stats">
+                            <div class="auto-stat"><div class="num">${count}</div><div class="lbl">Ativos</div></div>
+                            <div class="auto-stat"><div class="num">${timer.totalPurchases || 0}</div><div class="lbl">Compras</div></div>
+                            <div class="auto-stat"><div class="num">${Math.round(e.autoBuyChance * 100)}%</div><div class="lbl">Chance</div></div>
+                        </div>
+                        <div class="progress-bar-mini"><div class="progress-fill-mini" style="width:${Math.min(100, progress)}%"></div></div>
+                    </div>
+                ` : `
+                    <div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center">
+                        ${e.rouletteOnly ? '🎰 Obtenha apenas na roleta!' : 'Contrate para ativar auto-compra!'}
+                    </div>
+                `}
+                <button class="emp-buy-btn" onclick="buyEmp('${e.id}')" ${!can ? 'disabled' : ''}>
+                    ${e.rouletteOnly ? '🎰 APENAS ROLETA' : (count > 0 ? 'Contratar mais' : 'Contratar') + ' — ' + fmtMoney(cost)}
+                </button>
+            </div>`;
+                }).join('');
+            });
+            document.getElementById('employeeGrid').innerHTML = html;
+        }
+
+        function renderBusinesses() {
+            document.getElementById('businessGrid').innerHTML = BUSINESSES.map(b => {
+                const lvl = getBizLevel(b.id);
+                const cost = getBizCost(b);
+                const income = getBizIncome(b) * getIncomeMultiplier();
+                const can = state.money >= cost;
+                const maxed = lvl >= b.maxLevel;
+                const autoLevels = EMPLOYEES.filter(e => getEmpCount(e.id) > 0 && lvl <= e.autoBuyMaxLevel).length;
+                return `<div class="business-card ${lvl > 0 ? 'owned' : ''}">
+            <span class="biz-icon">${b.icon}</span>
+            <div class="biz-name">${b.name}</div>
+            <div class="biz-desc">${b.desc}</div>
+            <div class="biz-stats">
+                <div class="stat-item"><span class="l">Nível</span><span class="v">${lvl}</span></div>
+                <div class="stat-item"><span class="l">Renda/s</span><span class="v income">${fmtMoney(income)}</span></div>
+                <div class="stat-item"><span class="l">Auto</span><span class="v auto-buy">${autoLevels > 0 ? '✓' : '—'}</span></div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="buyBiz('${b.id}')" ${!can || maxed ? 'disabled' : ''}>
+                ${maxed ? '✅ MAX' : lvl > 0 ? `Melhorar → ${fmtMoney(cost)}` : `Comprar → ${fmtMoney(cost)}`}
+            </button>
+        </div>`;
+            }).join('');
+        }
+
+        function renderUpgrades() {
+            document.getElementById('upgradeList').innerHTML = UPGRADES.map(u => {
+                const lvl = getUpgLevel(u.id);
+                const cost = getUpgCost(u);
+                const can = state.money >= cost;
+                const maxed = lvl >= u.maxLevel;
+                return `<div class="upgrade-item">
+            <div class="u-icon">${u.icon}</div>
+            <div class="u-info">
+                <div class="u-name">${u.name} <span style="color:var(--primary)">(Nv ${lvl}/${u.maxLevel})</span></div>
+                <div class="u-desc">${u.desc}</div>
+            </div>
+            <button class="u-btn" onclick="buyUpg('${u.id}')" ${!can || maxed ? 'disabled' : ''}>
+                ${maxed ? 'MAX' : fmtMoney(cost)}
+            </button>
+        </div>`;
+            }).join('');
+        }
+
+        function renderLuxury(type, list, gridId) {
+            document.getElementById(gridId).innerHTML = list.map(item => {
+                const owned = !!state[type][item.id];
+                const can = state.money >= item.price;
+                return `<div class="luxury-card ${owned ? 'owned' : ''}">
+            <span class="lux-img">${item.icon}</span>
+            <div class="lux-name">${item.name}</div>
+            <div class="lux-category">${item.category}</div>
+            <div class="lux-desc">${item.desc}</div>
+            <div class="lux-perk">${item.perk}</div>
+            <div class="lux-price">${owned ? '✅ ADQUIRIDO' : fmtMoney(item.price)}</div>
+            ${!owned ? `<button class="btn btn-warning btn-block" onclick="buyLuxury('${type}', '${item.id}')" ${!can ? 'disabled' : ''}>
+                ${can ? 'Comprar' : 'Insuficiente'}
+            </button>` : `<div style="text-align:center;color:var(--primary);font-size:12px;font-weight:700">🎉 Você tem!</div>`}
+        </div>`;
+            }).join('');
+        }
+
+        function renderStocks() {
+            document.getElementById('stockList').innerHTML = STOCKS.map(s => {
+                const d = state.stockPrices[s.symbol];
+                const cls = d.change >= 0 ? 'up' : 'down';
+                const sym = d.change >= 0 ? '▲' : '▼';
+                const owned = state.stocks[s.symbol] || 0;
+                return `<div class="stock-item">
+            <div class="s-symbol">${s.symbol}</div>
+            <div class="s-info">
+                <div class="s-name">${s.name}</div>
+                <div class="s-price">${fmtMoney(d.price)}</div>
+                <div class="s-change ${cls}">${sym} ${Math.abs(d.change).toFixed(2)}%</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+                <div class="s-owned">${owned} ações</div>
+                <div style="display:flex;gap:4px">
+                    <button class="btn btn-primary btn-small" onclick="buyStock('${s.symbol}')" ${state.money < d.price ? 'disabled' : ''}>Comprar</button>
+                    <button class="btn btn-danger btn-small" onclick="sellStock('${s.symbol}')" ${owned <= 0 ? 'disabled' : ''}>Vender</button>
+                </div>
+            </div>
+        </div>`;
+            }).join('');
+        }
+
+        function renderAchievements() {
+            document.getElementById('achievementGrid').innerHTML = ACHIEVEMENTS.map(a => {
+                const unlocked = state.achievements.includes(a.id);
+                return `<div class="achievement-item ${unlocked ? 'unlocked' : ''}">
+            <div class="a-icon">${unlocked ? a.icon : '🔒'}</div>
+            <div class="a-name">${a.name}</div>
+            <div class="a-desc">${a.desc}</div>
+        </div>`;
+            }).join('');
+        }
+
+        function checkAchievements() {
+            const checks = {
+                first_biz: Object.values(state.businesses).some(v => v > 0),
+                thousand: state.money >= 1000,
+                million: state.money >= 1000000,
+                billion: state.money >= 1000000000,
+                trillion: state.money >= 1000000000000,
+                first_spin: state.totalSpins >= 1,
+                spin_10: state.totalSpins >= 10,
+                spin_100: state.totalSpins >= 100,
+                god_hired: (state.employees['god'] || 0) > 0,
+                chronos_hired: (state.employees['chronos'] || 0) > 0,
+                divine_win: state.achievements.includes('divine_win'),
+                first_employee: Object.values(state.employees).some(v => v > 0),
+                first_car: Object.keys(state.cars).length > 0,
+                first_house: Object.keys(state.houses).length > 0,
+                first_yacht: Object.keys(state.yachts).length > 0,
+                all_biz: BUSINESSES.every(b => (state.businesses[b.id] || 0) > 0),
+                level10: state.level >= 9
+            };
+            Object.entries(checks).forEach(([id, done]) => {
+                if (done && !state.achievements.includes(id)) {
+                    state.achievements.push(id);
+                    const a = ACHIEVEMENTS.find(x => x.id === id);
+                    showToast(`🏆 ${a.name}!`, 'gold');
+                    log(`🏆 ${a.name}`, 'level');
+                }
+            });
+        }
+
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + tab).classList.add('active');
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            else {
+                const tabBtn = [...document.querySelectorAll('.tab')].find(t => t.getAttribute('onclick')?.includes(`'${tab}'`));
+                if (tabBtn) tabBtn.classList.add('active');
+            }
+        }
+
+        function switchTabByName(tab) {
+            switchTab(tab, null);
+        }
+
+        function updateStockPrices() {
+            STOCKS.forEach(s => {
+                const d = state.stockPrices[s.symbol];
+                const prev = d.price;
+                const change = (Math.random() - 0.5) * 2 * s.volatility;
+                let newPrice = Math.max(1, d.price * (1 + change));
+                state.stockPrices[s.symbol] = { price: newPrice, change: ((newPrice - prev) / prev) * 100 };
+            });
+            renderStocks();
+        }
+
+        // ===== LOOP =====
+        let lastTick = Date.now();
+        let lastStockUpdate = Date.now();
+        let lastRender = Date.now();
+
+        function gameTick() {
+            const now = Date.now();
+            const delta = (now - lastTick) / 1000;
+            lastTick = now;
+
+            if (delta > 0.05) {
+                const net = getNetIncome() * delta;
+                state.money += net;
+                if (net > 0) state.totalProfit += net;
+
+                processAutoBuys(delta);
+
+                if (now - lastRender > 100) {
+                    lastRender = now;
+                    updateAll();
+                }
+            }
+        }
+
+        function showToast(msg, type = '') {
+            const c = document.getElementById('toastContainer');
+            const t = document.createElement('div');
+            t.className = 'toast ' + type;
+            t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => {
+                t.style.opacity = '0';
+                t.style.transform = 'translateX(100px)';
+                t.style.transition = 'all .3s';
+                setTimeout(() => t.remove(), 300);
+            }, 3000);
+        }
+
+        function init() {
+            // Restaurar rotação da roleta
+            document.getElementById('rouletteWheel').style.transform = `rotate(${state.wheelRotation}deg)`;
+
+            setupRoulette();
+
+            const offline = Math.min((Date.now() - state.lastSave) / 1000, 3600);
+            if (offline > 10) {
+                const gain = getNetIncome() * offline;
+                if (gain > 0) {
+                    state.money += gain;
+                    log(`💰 Offline: ${fmtMoney(gain)} (${Math.floor(offline / 60)}min)`, 'income');
+                }
+            }
+
+            updateAll();
+            setInterval(gameTick, 100);
+            setInterval(updateStockPrices, 5000);
+            setInterval(save, 5000);
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
